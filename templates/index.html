@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anaemia Classification | Educational ML</title>
+  <style>
+    :root { color-scheme: light; --ink:#16253d; --muted:#596a80; --line:#dbe4ee; --blue:#1b58c9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif; background:#f5f8fc; color:var(--ink); }
+    header { padding:30px 20px; background:#142b52; color:white; }
+    header div { max-width:950px; margin:auto; }
+    header p { max-width:650px; opacity:.88; margin-bottom:0; }
+    main { max-width:950px; margin:28px auto; padding:0 20px 48px; }
+    .panel { background:white; border:1px solid var(--line); border-radius:14px; padding:25px; box-shadow:0 5px 22px #1b33500a; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; }
+    label { display:block; font-weight:650; font-size:.91rem; margin-bottom:6px; }
+    input { width:100%; border:1px solid #abbdd2; border-radius:7px; padding:10px 12px; font:inherit; }
+    input:focus { outline:3px solid #d5e4ff; border-color:var(--blue); }
+    button { margin-top:24px; border:0; border-radius:8px; background:var(--blue); color:white; padding:11px 20px; font-weight:700; font-size:1rem; cursor:pointer; }
+    button:hover { background:#1344a5; }
+    .notice { padding:13px 16px; border-radius:8px; background:#eef4ff; border-left:4px solid #3970cc; margin:18px 0; }
+    .error { background:#fff2f0; border-color:#bd3636; }
+    .result { border-left-color:#087c68; background:#eefaf5; }
+    .muted { color:var(--muted); }
+    small { color:var(--muted); }
+    footer { margin-top:22px; font-size:.91rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+<header><div><small style="color:#b6ceef">RESEARCH PROTOTYPE · CBC CLASSIFICATION</small>
+<h1>Anaemia Classification</h1>
+<p>Explore how a locally trained model categorizes a complete blood count record. This project is for education and reproducible experimentation, not clinical decisions.</p></div></header>
+<main><section class="panel">
+  <h2>Predict a dataset-defined category</h2>
+  <p class="muted">{% if model_name %}Model: {{ model_name }}. {% endif %}Enter numeric readings or short text categories as appropriate. Empty fields use the training pipeline's imputation values.</p>
+  {% if message %}<div class="notice error" role="alert">{{ message }}</div>{% endif %}
+  {% if prediction %}<div class="notice result" role="status"><strong>Predicted label:</strong> {{ prediction }}<br><small>{{ disclaimer }}</small></div>{% endif %}
+  {% if features %}<form method="post" action="/" autocomplete="off"><div class="grid">
+    {% for feature in features %}
+      <div><label for="f{{ loop.index }}">{{ feature }}</label>
+      <input id="f{{ loop.index }}" name="{{ feature }}" type="{% if feature_types.get(feature) == 'numeric' %}number{% else %}text{% endif %}" {% if feature_types.get(feature) == 'numeric' %}step="any"{% endif %} maxlength="100" value="{{ values.get(feature, '') if values else '' }}" placeholder="Optional"></div>
+    {% endfor %}
+  </div><button type="submit">Generate prediction</button></form>{% endif %}
+  <footer><strong>Important:</strong> {{ disclaimer }} Labels can reflect rules used to construct the training dataset. Never enter identifiable patient details.</footer>
+</section></main>
+</body>
+</html>
