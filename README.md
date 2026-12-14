@@ -20,6 +20,10 @@ Features:
 
 **Major interpretation risk:** If `Class` was computed from HGB, MCV, or other features, very high accuracy may mean the model simply learns the data generator's threshold rules (target/label leakage). An ordinary random split does not establish clinical generalization. The pipeline cannot determine ground truth quality or source licence from the CSV.
 
+## Run in GitHub Codespaces
+
+Use **Code → Codespaces → Create codespace on main**. The committed dev container config installs Python 3.11 dependencies and forwards port 5000. Follow the [Codespaces training and Flask walkthrough](CODESPACES.md) to supply an authorized private dataset, train, and open the app preview. **No dataset or trained model is included in the repository.**
+
 ## Setup
 
 Requires **Python 3.11 or 3.12**. Example for macOS/Linux:
